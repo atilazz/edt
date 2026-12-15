@@ -1,5 +1,5 @@
 /**
- * AzmoonNegar Zero-Dependency Node.js Server v0.2.5
+ * AzmoonNegar Zero-Dependency Node.js Server v0.2.7
  * بدون نیاز به npm install! فقط کافیست Node.js روی سیستم نصب باشد.
  * اجرا: node server.js  (یا دابل‌کلیک روی start-windows.bat)
  */
@@ -37,7 +37,7 @@ const server = http.createServer((req, res) => {
 
   if (urlPath === '/api/questions' && req.method === 'GET') {
     res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ ok: true, version: '0.2.5', questions: readDb() }));
+    res.end(JSON.stringify({ ok: true, version: '0.2.7', questions: readDb() }));
     return;
   }
 
@@ -50,7 +50,7 @@ const server = http.createServer((req, res) => {
         const list = readDb();
         const item = {
           id: Date.now(),
-          version: '0.2.5',
+          version: '0.2.7',
           ...data,
           savedAt: new Date().toISOString(),
         };
@@ -83,7 +83,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   console.log('');
   console.log('====================================================');
-  console.log('  AzmoonNegar Editor v0.2.5 آماده اجرا شد!');
+  console.log('  AzmoonNegar Editor v0.2.7 آماده اجرا شد!');
   console.log('  آدرس مرورگر: http://localhost:' + PORT);
   console.log('====================================================');
 });

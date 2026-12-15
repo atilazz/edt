@@ -1,6 +1,6 @@
 <?php
 /**
- * AzmoonNegar PHP Backend Endpoint v0.2.5
+ * AzmoonNegar PHP Backend Endpoint v0.2.7
  * ذخیره و خواندن سوالات ویرایشگر آزمون‌نگار در MySQL (PDO)
  */
 header('Content-Type: application/json; charset=utf-8');
@@ -26,7 +26,7 @@ try {
             answer_lines INT DEFAULT 2,
             body_html LONGTEXT NOT NULL,
             answer_html LONGTEXT NULL,
-            editor_version VARCHAR(20) DEFAULT '0.2.5',
+            editor_version VARCHAR(20) DEFAULT '0.2.7',
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
     ");
@@ -51,13 +51,13 @@ try {
             ':body'    => $data['body_html'],
             ':answer'  => $data['answer_html'] ?? '',
         ]);
-        echo json_encode(['ok' => true, 'id' => $pdo->lastInsertId(), 'version' => '0.2.5']);
+        echo json_encode(['ok' => true, 'id' => $pdo->lastInsertId(), 'version' => '0.2.7']);
         exit;
     }
 
     // GET: دریافت فهرست سوالات
     $rows = $pdo->query('SELECT * FROM exam_questions ORDER BY id DESC LIMIT 100')->fetchAll();
-    echo json_encode(['ok' => true, 'version' => '0.2.5', 'questions' => $rows]);
+    echo json_encode(['ok' => true, 'version' => '0.2.7', 'questions' => $rows]);
 } catch (Throwable $e) {
     http_response_code(500);
     echo json_encode(['ok' => false, 'error' => $e->getMessage()]);
